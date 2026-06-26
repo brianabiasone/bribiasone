@@ -3,4 +3,30 @@
     text-align: center;
     width: 100%;
     margin-top: 0;
+    color: var(--ink-soft);
+}
+
+/* Inner-page footer nav (legacy `.navbar.navbar-center > ul` markup),
+   restyled to the new design: a centered row of dark links on the light page. */
+footer .navbar.navbar-center {
+    justify-content: center;
+    padding: 40px var(--gutter) 0;
+}
+
+footer .navbar ul {
+    display: flex;
+    gap: clamp(20px, 2.5vw, 36px);
+    list-style: none;
+}
+
+footer .navbar ul li a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 18px;
+    transition: color 0.2s ease;
+}
+
+footer .navbar ul li a:hover {
+    color: var(--accent);
 }

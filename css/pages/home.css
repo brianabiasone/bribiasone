@@ -297,3 +297,198 @@
         max-width: 300px;
     }
 }
+
+/* =====================================================================
+   Redesign — homepage light sections (My Work + CTA band)
+   ===================================================================== */
+
+body.home {
+    background: var(--bg-light);
+}
+
+.home-main {
+    position: relative;
+    background: var(--bg-light);
+}
+
+/* ---- My Work ---- */
+.work {
+    width: min(92%, var(--container));
+    margin: 0 auto;
+    padding: clamp(48px, 9vh, 110px) 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(20px, 3vw, 30px);
+}
+
+.work .section-title {
+    font-size: clamp(26px, 3vw, 32px);
+}
+
+.work-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: clamp(420px, 50vw, 769px);
+    border-radius: var(--radius-card);
+    background: var(--card-glass);
+    box-shadow: var(--shadow-card);
+    overflow: clip;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+}
+
+.work-card__photo {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    width: clamp(340px, 52%, 936px);
+    height: auto;
+    transform: translateY(calc(-50% + var(--py, 0px)));
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+.work-card__body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    min-height: inherit;
+    max-width: 640px;
+    padding: clamp(32px, 5vw, 66px);
+}
+
+.work-card__title {
+    font-size: clamp(44px, 6.5vw, 80px);
+    font-weight: 600;
+    color: var(--ink);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.work-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    list-style: none;
+}
+
+.work-card__tags li {
+    padding: 8px 18px;
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.25);
+    color: var(--accent);
+    font-size: clamp(15px, 1.6vw, 20px);
+}
+
+.work-card__desc {
+    margin-top: 8px;
+    max-width: 589px;
+    font-size: clamp(24px, 3.4vw, 48px);
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* ---- CTA footer: solid pastel band with a smooth wavy top edge ---- */
+.home-cta-footer {
+    position: relative;
+    margin-top: clamp(48px, 9vw, 130px);
+    padding: clamp(170px, 20vw, 300px) var(--gutter) clamp(40px, 5vw, 80px);
+    background: linear-gradient(100deg, #d0deff 0%, #dcceff 48%, #ffbddf 99%);
+    clip-path: url(#footerWave);
+}
+
+.home-cta {
+    width: min(100%, var(--container));
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.home-cta h2 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 1065px;
+}
+
+.home-cta p {
+    font-size: clamp(17px, 1.9vw, 24px);
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 1077px;
+}
+
+.home-cta .button-arrow {
+    margin: 24px 0 0;
+}
+
+/* Footer bar under the CTA */
+.home-footer-bar {
+    width: min(100%, var(--container));
+    margin: clamp(40px, 6vw, 80px) auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.home-footer-bar nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.home-footer-bar a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.home-footer-bar a:hover {
+    color: var(--accent);
+}
+
+.home-footer-bar .copyright {
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+@media (max-width: 768px) {
+    .work-card {
+        min-height: 0;
+    }
+
+    .work-card__body {
+        max-width: 100%;
+        padding-bottom: clamp(220px, 60vw, 360px);
+    }
+
+    .work-card__photo {
+        top: auto;
+        bottom: -4%;
+        right: 50%;
+        width: min(86%, 420px);
+        transform: translate(50%, var(--py, 0px));
+    }
+
+    .home-footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

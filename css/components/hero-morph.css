@@ -1,0 +1,141 @@
+/* Homepage scroll-morph hero — single travelling wave.
+   One wave "cap" sits in the hero (dark region above it, pastel below). As you
+   scroll (--p 0->1) the cap shrinks upward, recolors dark -> pastel, and settles
+   as the header background band; the "Hey, I'm Bri!" content fades meanwhile.
+   Base rules = static, readable fallback; `body.morph` enables the pinned morph. */
+
+.hero-morph {
+    position: relative;
+}
+
+.hero-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    min-height: 92vh;
+    padding: clamp(84px, 11vh, 150px) var(--gutter) clamp(80px, 14vh, 150px);
+    overflow: hidden;
+    background: var(--bg-light);
+}
+
+/* The travelling wave cap: a dark->pastel block with a wavy bottom edge.
+   Fallback: covers the whole hero (absolute). Morph: fixed, height driven by --p. */
+.hero-cap {
+    /* Per-stop colour interpolation: dark hero palette -> pastel header palette */
+    --s1: color-mix(in srgb, #4c2e92, #dcceff calc(var(--p) * 100%));
+    --s2: color-mix(in srgb, #1a3677, #d0deff calc(var(--p) * 100%));
+    --s3: color-mix(in srgb, #881e40, #ffbddf calc(var(--p) * 100%));
+    /* Tall enough that all hero text sits on the dark region (max() guards
+       short viewports). The wave lives in the bottom ~16% of the cap. */
+    --cap0: max(82vh, 760px);                  /* dark hero height (p=0) */
+    --cap1: clamp(120px, 16vw, 200px);         /* header band height (p=1) */
+    --cap-h: calc(var(--cap1) + (var(--cap0) - var(--cap1)) * (1 - var(--p)));
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(105deg, var(--s1), var(--s2) 47%, var(--s3));
+    /* Smooth, responsive wavy bottom edge via an SVG clipPath (bézier curves,
+       objectBoundingBox units). The gradient colour stays intact. */
+    clip-path: url(#heroWave);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(32px, 6vw, 85px);
+    width: min(100%, var(--container));
+    margin: 0 auto;
+}
+
+.hero-photo {
+    flex: 0 0 auto;
+    width: clamp(180px, 22vw, 342px);
+    height: auto;
+    border-radius: 24px;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2.5vw, 35px);
+    color: #ffffff;
+}
+
+.hero-name {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 600;
+    line-height: 1.05;
+    transform-origin: left center;
+}
+
+.hero-role {
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 600;
+}
+
+.hero-bio {
+    font-size: clamp(17px, 1.9vw, 32px);
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 1008px;
+}
+
+/* ---- Enhanced morph ---- */
+body.morph .hero-morph {
+    height: 220vh;
+}
+
+body.morph .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+/* Cap detaches and becomes the fixed, shrinking header band */
+body.morph .hero-cap {
+    position: fixed;
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--cap-h);
+}
+
+/* Photo, role and bio fade out over the first ~two-thirds of the morph */
+body.morph .hero-photo,
+body.morph .hero-role,
+body.morph .hero-bio {
+    opacity: clamp(0, calc(1 - var(--p) * 1.6), 1);
+}
+
+/* The name shrinks, drifts toward the nav corner, shifts white -> ink,
+   then fades as the real nav logo takes over near the end. */
+body.morph .hero-name {
+    transform:
+        translate(calc(var(--p) * -2vw), calc(var(--p) * -34vh))
+        scale(calc(1 - var(--p) * 0.62));
+    color: color-mix(in srgb, #ffffff, var(--ink) calc(var(--p) * 100%));
+    opacity: clamp(0, calc(1 - (var(--p) - 0.78) * 5), 1);
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .hero-stage {
+        min-height: auto;
+        padding: 96px 20px 90px;
+    }
+}

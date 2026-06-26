@@ -1,0 +1,34 @@
+/* Design tokens for the redesign (from the New Portfolio Concept Figma).
+   Imported first so every other stylesheet can use these custom properties. */
+:root {
+    /* Light theme */
+    --bg-light: #f8f6ff;
+    --ink: #1b1b1b;
+    --ink-soft: #424242;
+    --accent: #5e67a4;
+    --logo-grad: linear-gradient(90deg, #1b1b1b 0%, #5b5b5b 100%);
+
+    /* Dark hero gradient (from wave-dark-top.svg) */
+    --dark-hero: linear-gradient(110deg, #4c2e92 0%, #1a3677 47%, #881e40 100%);
+    --dark-base: #dcceff;
+
+    /* Wave gradient stops */
+    --wave-lav: #dcceff;
+    --wave-blue: #d0deff;
+    --wave-pink: #ffbddf;
+
+    /* Glass case-study card */
+    --card-glass: linear-gradient(180deg, rgba(228, 230, 246, 0.59) 0%, rgba(97, 149, 254, 0.41) 100%);
+
+    /* Shape language */
+    --radius-card: 50px;
+    --radius-pill: 50px;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+
+    /* Fluid layout */
+    --container: 1440px;
+    --gutter: clamp(24px, 6vw, 144px);
+
+    /* Scroll-morph progress, 0 (dark hero) -> 1 (light), written by scroll-morph.js */
+    --p: 0;
+}

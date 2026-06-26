@@ -1,9 +1,11 @@
 /* Importing all the component CSS files */
 @import 'base/reset.css';
+@import 'base/tokens.css';
 @import 'base/globals.css';
 @import 'components/navbar.css';
 @import 'components/footer.css';
 @import 'components/hero.css';
+@import 'components/hero-morph.css';
 @import 'components/experience.css';
 @import 'components/work-item.css';
 @import 'components/case-study-components.css';
