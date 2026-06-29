@@ -14,30 +14,38 @@
     align-items: flex-start;
     min-height: 92vh;
     padding: clamp(84px, 11vh, 150px) var(--gutter) clamp(80px, 14vh, 150px);
-    overflow: hidden;
-    background: var(--bg-light);
+    /* Transparent so the body background shows once the cap shrinks away, and so
+       the My Work section can scroll up through it after the morph (the cap, not
+       the stage, is the opaque header layer). */
+    background: transparent;
 }
 
-/* The travelling wave cap: a dark->pastel block with a wavy bottom edge.
-   Fallback: covers the whole hero (absolute). Morph: fixed, height driven by --p. */
+/* The travelling wave cap: a dark->pastel block with a wavy bottom edge. It lives
+   at body level (not inside the sticky stage) so it can layer ABOVE the scrolling
+   content as a fixed header band, while the stage stays below it.
+   Fallback: pinned to the top of the page (absolute). Morph: fixed, height by --p. */
 .hero-cap {
     /* Per-stop colour interpolation: dark hero palette -> pastel header palette */
     --s1: color-mix(in srgb, #4c2e92, #dcceff calc(var(--p) * 100%));
     --s2: color-mix(in srgb, #1a3677, #d0deff calc(var(--p) * 100%));
     --s3: color-mix(in srgb, #881e40, #ffbddf calc(var(--p) * 100%));
     /* Tall enough that all hero text sits on the dark region (max() guards
-       short viewports). The wave lives in the bottom ~16% of the cap. */
+       short viewports). The band (p=1) is tall enough to hold the nav + wave. */
     --cap0: max(82vh, 760px);                  /* dark hero height (p=0) */
-    --cap1: clamp(120px, 16vw, 200px);         /* header band height (p=1) */
+    --cap1: clamp(170px, 18vw, 220px);         /* header band height (p=1) */
     --cap-h: calc(var(--cap1) + (var(--cap0) - var(--cap1)) * (1 - var(--p)));
 
     position: absolute;
-    inset: 0;
-    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--cap-h);
+    z-index: 0;
     pointer-events: none;
     background: linear-gradient(105deg, var(--s1), var(--s2) 47%, var(--s3));
     /* Smooth, responsive wavy bottom edge via an SVG clipPath (bézier curves,
-       objectBoundingBox units). The gradient colour stays intact. */
+       objectBoundingBox units). scroll-morph.js rewrites the path so the wave's
+       pixel depth stays constant as the cap height changes. */
     clip-path: url(#heroWave);
 }
 
@@ -94,16 +102,20 @@ body.morph .hero-stage {
     top: 0;
     height: 100vh;
     min-height: 100vh;
+    /* Above the cap so the (fading) hero text stays readable on the dark cap;
+       the stage is transparent, so the My Work section below still shows through. */
+    z-index: 3;
 }
 
-/* Cap detaches and becomes the fixed, shrinking header band */
+/* Cap becomes the fixed, shrinking header band. z-index sits above the scrolling
+   content (My Work / footer at z-auto) but below the stage text (z:3) and nav (z:50). */
 body.morph .hero-cap {
     position: fixed;
-    inset: auto;
     top: 0;
     left: 0;
     width: 100%;
     height: var(--cap-h);
+    z-index: 2;
 }
 
 /* Photo, role and bio fade out over the first ~two-thirds of the morph */
